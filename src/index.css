@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #05070a;
+  --color-dark: #0a0d14;
+  --color-card: rgba(16, 20, 30, 0.7);
+  --color-accent-cyan: #00f2ff;
+  --color-accent-blue: #0066ff;
+  --color-accent-red: #ff3366;
+  --color-accent-green: #00ff99;
+  --color-text-primary: #e0e6ed;
+  --color-text-secondary: #94a3b8;
+  --color-border: rgba(0, 242, 255, 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-deep text-text-primary min-h-screen font-sans;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(0, 102, 255, 0.05) 0%, transparent 50%),
+      linear-gradient(#05070a 0%, #05070a 100%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card backdrop-blur-xl border border-border rounded-2xl shadow-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-tr from-accent-blue to-accent-cyan;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Utilities */
+.neon-shadow {
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scanline::after {
+  content: "";
+  @apply absolute top-0 left-0 w-full h-[2px] bg-accent-cyan/10 pointer-events-none;
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
